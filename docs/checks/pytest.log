@@ -1,0 +1,25 @@
+﻿============================= test session starts =============================
+collecting ... collected 20 items
+
+tests/test_dictionary.py::test_json_file_parses PASSED                   [  5%]
+tests/test_dictionary.py::test_tag_count_within_80_and_120 PASSED        [ 10%]
+tests/test_dictionary.py::test_declared_count_matches_actual PASSED      [ 15%]
+tests/test_dictionary.py::test_hierarchy_depth_is_at_most_three PASSED   [ 20%]
+tests/test_dictionary.py::test_every_tag_has_national_code PASSED        [ 25%]
+tests/test_dictionary.py::test_national_code_shape_by_level PASSED       [ 30%]
+tests/test_dictionary.py::test_parent_codes_all_exist PASSED             [ 35%]
+tests/test_dictionary.py::test_parent_is_exactly_one_level_up PASSED     [ 40%]
+tests/test_dictionary.py::test_no_cycles_and_every_path_reaches_a_root PASSED [ 45%]
+tests/test_dictionary.py::test_codes_and_gb_codes_are_unique PASSED      [ 50%]
+tests/test_dictionary.py::test_division_code_falls_in_section_range PASSED [ 55%]
+tests/test_dictionary.py::test_medium_code_starts_with_division_code PASSED [ 60%]
+tests/test_dictionary.py::test_definitions_are_one_sentence PASSED       [ 65%]
+tests/test_dictionary.py::test_two_fictional_examples_per_tag PASSED     [ 70%]
+tests/test_dictionary.py::test_focus_directions_are_covered PASSED       [ 75%]
+tests/test_dictionary.py::test_validator_passes_on_the_shipped_dictionary PASSED [ 80%]
+tests/test_dictionary.py::test_negative_control_dangling_parent_is_rejected PASSED [ 85%]
+tests/test_dictionary.py::test_negative_control_over_limit_count_is_rejected PASSED [ 90%]
+tests/test_dictionary.py::test_negative_control_bad_national_code_is_rejected PASSED [ 95%]
+tests/test_dictionary.py::test_negative_control_duplicate_code_is_rejected PASSED [100%]
+
+============================= 20 passed in 1.05s ==============================

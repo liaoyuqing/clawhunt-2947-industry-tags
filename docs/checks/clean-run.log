@@ -1,0 +1,56 @@
+﻿== fresh directory copy, fresh venv ==
+venv created
+pip install exit=0
+Python 3.11.9
+pytest 9.2.0
+== build ==
+tags=110
+level 1: 12
+level 2: 58
+level 3: 40
+directions:
+  科技: 18
+  先进制造: 20
+  企业服务: 14
+  文化创意: 11
+  医疗健康: 10
+  消费: 20
+  金融服务: 8
+  其他: 9
+wrote data\industry_tags.json
+build exit=0
+== validate ==
+[AC3] json_parses                  PASS  parsed 40798 bytes as UTF-8 JSON
+[AC1] count_in_range               PASS  110 tags, expected 80 to 120
+[AC1] declared_count_matches       PASS  header count=110, actual=110
+[AC1] max_level_lte_3              PASS  deepest level=3 <= 3
+[AC1] levels_contiguous            PASS  levels present=[1, 2, 3]
+[AC1] level1_exists                PASS  level 1 tags=12
+[AC1] all_levels_used              PASS  counts: L1=12 L2=58 L3=40
+[AC2] every_tag_has_gb_code        PASS  110/110 tags carry gb_code, missing=[]
+[AC2] gb_code_format               PASS  format matches level (letter, 2 digits, 3 digits); bad=[]
+[AC2] division_in_section_range    PASS  58 division codes checked; bad=[]
+[AC2] medium_prefix_matches_division PASS  40 medium codes checked; bad=[]
+[AC2] gb_codes_unique              PASS  110 unique gb_code values for 110 tags
+[AC3] codes_unique                 PASS  duplicate codes=[]
+[AC3] parents_exist                PASS  98 parent links resolved; dangling=[]
+[AC3] parent_level_one_up          PASS  ok
+[AC3] code_prefix_follows_parent   PASS  ok
+[AC3] all_paths_reach_root         PASS  110/110 tags reach a level 1 root; bad=[]
+[AC2] required_fields_present      PASS  fields=code,name,level,parent_code,gb_code,definition,examples,direction; incomplete=[]
+[AC2] definition_one_sentence      PASS  110 definitions end with a full stop; bad=[]
+[AC2] two_fictional_examples       PASS  110 tags x 2 examples marked as fictional; bad=[]
+[AC2] direction_enum               PASS  bad=none
+[AC1] focus_directions_covered     PASS  per direction 科技=18, 先进制造=20, 企业服务=14, 文化创意=11, 医疗健康=10, 消费=20, 金融服务=8; below 6=[]
+[AC2] names_unique                 PASS  110 unique names for 110 tags
+
+checks=23 passed=23 failed=0
+RESULT: PASS
+validate exit=0
+== export xlsx ==
+wrote data\industry_tags.xlsx tags=110 rows=111
+export exit=0
+== pytest ==
+....................                                                     [100%]
+20 passed in 0.55s
+pytest exit=0

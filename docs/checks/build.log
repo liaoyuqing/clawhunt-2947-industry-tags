@@ -1,0 +1,14 @@
+﻿tags=110
+level 1: 12
+level 2: 58
+level 3: 40
+directions:
+  科技: 18
+  先进制造: 20
+  企业服务: 14
+  文化创意: 11
+  医疗健康: 10
+  消费: 20
+  金融服务: 8
+  其他: 9
+wrote data\industry_tags.json

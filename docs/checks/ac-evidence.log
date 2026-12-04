@@ -1,0 +1,24 @@
+AC 编号 | 检查项 | 期望 | 实测 | 证据文件
+AC1 | 标签总数 | 80 到 120 | 110 | docs/checks/validate.log:2
+AC1 | 顶层声明的数量与实际一致 | 两者相等 | header count=110, actual=110 | docs/checks/validate.log:3
+AC1 | 层级深度 | 不超过 3 级 | 最深 3 级 | docs/checks/validate.log:4
+AC1 | 层级连续且各级非空 | 1、2、3 级都存在 | 门类 12 / 大类 58 / 中类 40 | docs/checks/validate.log:7
+AC1 | 重点方向覆盖 | 每个方向不少于 6 条 | 科技 18 / 先进制造 20 / 企业服务 14 / 文化创意 11 / 医疗健康 10 / 消费 20 / 金融服务 8 | docs/checks/validate.log:22
+AC2 | 每个标签都写国标代码 | 110 条全覆盖 | 110/110 带 gb_code，缺失 0 条 | docs/checks/validate.log:8
+AC2 | 国标代码格式 | 门类字母、大类两位数字、中类三位数字 | 110 条全部匹配 | docs/checks/validate.log:9
+AC2 | 大类代码落在所属门类号段 | 58 条全部在号段内 | 58 条全部通过 | docs/checks/validate.log:10
+AC2 | 中类代码以所属大类代码开头 | 40 条全部匹配 | 40 条全部通过 | docs/checks/validate.log:11
+AC2 | 国标代码唯一 | 0 重复 | 110 个唯一值 | docs/checks/validate.log:12
+AC2 | 字段完整 | 8 个必填字段齐全 | 0 条缺失 | docs/checks/validate.log:18
+AC2 | 判定口径为一句话 | 110 条以句号结尾 | 110/110 通过 | docs/checks/validate.log:19
+AC2 | 每标签两个虚构企业示例 | 110 乘 2 条 | 220 条，全部标注（虚构） | docs/checks/validate.log:20
+AC2 | xlsx 导出 | 110 条数据行 | rows=111，含表头 1 行 | docs/checks/export-xlsx.log:1
+AC3 | JSON 可解析 | 解析成功 | 40798 字节 UTF-8 JSON 解析通过 | docs/checks/validate.log:1
+AC3 | 内部编码唯一 | 0 重复 | 0 重复 | docs/checks/validate.log:13
+AC3 | 上级编码都存在 | 0 条悬空 | 98 条父引用全部命中 | docs/checks/validate.log:14
+AC3 | 父级正好高一级 | 98 条全部成立 | 全部成立 | docs/checks/validate.log:15
+AC3 | 编码前缀跟随父级 | 98 条全部成立 | 全部成立 | docs/checks/validate.log:16
+AC3 | 每条路径回溯到门类 | 110/110 | 110/110 | docs/checks/validate.log:17
+AC1 | pytest 用例 | 全部通过 | 20 passed，退出码 0 | docs/checks/pytest.log:25
+AC3 | 干净目录加全新虚拟环境复跑 | 四条命令退出码均为 0 | build、validate、export、pytest 均 exit=0，20 passed | docs/checks/clean-run.log
+AC2 | 反向对照 | 故意弄坏数据时校验必须报红 | 悬空父级、超出数量、错格式国标码、重复编码 4 条反向用例全部按预期报红 | docs/checks/pytest.log:20-23
